@@ -35,6 +35,7 @@
 - [เทคโนโลยีที่ใช้ (Tech Stack)](#เทคโนโลยีที่ใช้-tech-stack)
 - [ประโยชน์ที่คาดว่าจะได้รับ (Expected Outcomes)](#ประโยชน์ที่คาดว่าจะได้รับ-expected-outcomes)
 - [การติดตั้งและใช้งาน Prototype](#การติดตั้งและใช้งาน-prototype)
+- [CI/CD Pipeline (GitHub Actions)](#cicd-pipeline-github-actions)
 - [โครงสร้างโฟลเดอร์](#โครงสร้างโฟลเดอร์)
 - [คณะผู้จัดทำ (Team)](#คณะผู้จัดทำ-team)
 
@@ -197,6 +198,7 @@ npm run dev
 | `npm run build` | บิลด์ไฟล์สำหรับใช้งานจริง (Production) ไปที่โฟลเดอร์ `dist/` |
 | `npm run preview` | พรีวิวไฟล์ที่บิลด์แล้ว |
 | `npm run lint` | ตรวจสอบ TypeScript (`tsc --noEmit`) |
+| `npm test` | รันชุดทดสอบ Unit Test (`node:test` ผ่าน `tsx`) |
 | `npm run clean` | ลบโฟลเดอร์ `dist/` |
 
 ### การเริ่มใช้งานบัญชีใน Prototype
@@ -205,12 +207,35 @@ npm run dev
 
 ---
 
+## CI/CD Pipeline (GitHub Actions)
+
+โปรเจกต์ตั้งค่า **GitHub Actions** สำหรับตรวจสอบคุณภาพโค้ดและเตรียม Deploy อัตโนมัติ (สอดคล้องกับแผน Deploy บน **Vercel** และ **Render** ในสไลด์ Canva):
+
+| Workflow | ไฟล์ | การทำงาน |
+| :--- | :--- | :--- |
+| **CI** | `.github/workflows/ci.yml` | ทำงานทุกครั้งที่ `push` หรือเปิด `pull_request` เข้า `main`/`master` — ตรวจสอบ TypeScript (`npm run lint`), รัน Unit Test (`npm test`), บิลด์โปรเจกต์ (`npm run build`) และเก็บ artifact `dist/` ไว้ 7 วัน |
+| **CD** | `.github/workflows/cd.yml` | ทำงานเมื่อ `push` เข้า `main`/`master` หรือสั่งรันเอง (`workflow_dispatch`) — ผ่านด่านตรวจสอบ (`lint` / `test` / `build`) ก่อน แล้ว Deploy ไปยัง **Vercel** และ/หรือกระตุ้น **Render Deploy Hook** ตาม Secrets ที่ตั้งค่าไว้ |
+
+### การตั้งค่า GitHub Secrets สำหรับ Auto Deploy (ทางเลือก)
+ไปที่ **Settings → Secrets and variables → Actions** บน GitHub แล้วเพิ่มค่าที่ต้องการ (หากยังไม่ตั้งค่า Workflow จะข้ามขั้นตอน Deploy ให้โดยไม่ล้มเหลว):
+
+- **Vercel** (`vercel.json`): `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
+- **Render** (`render.yaml`): `RENDER_DEPLOY_HOOK_URL`
+
+---
+
 ## โครงสร้างโฟลเดอร์
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       ├── ci.yml              # GitHub Actions CI (lint / test / build / artifact)
+│       └── cd.yml              # GitHub Actions CD (verify / Vercel / Render)
 ├── index.html                  # หน้า HTML หลักและฟอนต์ (Plus Jakarta Sans / Noto Sans Thai)
 ├── package.json                # สคริปต์และ dependencies
+├── vercel.json                 # การตั้งค่า Deploy สำหรับ Vercel (SPA rewrite)
+├── render.yaml                 # การตั้งค่า Deploy สำหรับ Render (Static Site)
 ├── vite.config.ts              # การตั้งค่า Vite และ Tailwind CSS v4
 ├── public/
 │   └── assets/aistudio/        # โลโก้และไฟล์เอกสารประกอบ (Canva PDF)
@@ -227,6 +252,7 @@ npm run dev
     │   └── kcalvibe.ts         # นิยาม TypeScript interfaces ของระบบ
     ├── utils/
     │   ├── nutrition.ts        # สูตรคำนวณ BMR, TDEE, สัดส่วนสารอาหารหลัก (Macros) และวันที่
+    │   ├── nutrition.test.ts   # Unit Test สำหรับสูตรคำนวณโภชนาการและวันที่
     │   └── image.ts            # จัดการรูปภาพอาหารที่อัปโหลด
     └── components/
         ├── LoginView.tsx           # หน้าเข้าสู่ระบบและสมัครสมาชิก
