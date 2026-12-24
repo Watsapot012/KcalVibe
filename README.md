@@ -214,7 +214,13 @@ npm run dev
 | Workflow | ไฟล์ | การทำงาน |
 | :--- | :--- | :--- |
 | **CI** | `.github/workflows/ci.yml` | ทำงานทุกครั้งที่ `push` หรือเปิด `pull_request` เข้า `main`/`master` — ตรวจสอบ TypeScript (`npm run lint`), รัน Unit Test (`npm test`), บิลด์โปรเจกต์ (`npm run build`) และเก็บ artifact `dist/` ไว้ 7 วัน |
+| **GitHub Pages** | `.github/workflows/pages.yml` | ทำงานเมื่อ `push` เข้า `main`/`master` หรือสั่งรันเอง (`workflow_dispatch`) — ตรวจสอบและบิลด์พร้อมตั้งค่า `base path` อัตโนมัติ แล้ว Deploy ขึ้น **GitHub Pages** ให้หน้าเว็บอัปเดตตามทันที |
 | **CD** | `.github/workflows/cd.yml` | ทำงานเมื่อ `push` เข้า `main`/`master` หรือสั่งรันเอง (`workflow_dispatch`) — ผ่านด่านตรวจสอบ (`lint` / `test` / `build`) ก่อน แล้ว Deploy ไปยัง **Vercel** และ/หรือกระตุ้น **Render Deploy Hook** ตาม Secrets ที่ตั้งค่าไว้ |
+
+### การเปิดใช้งาน GitHub Pages (ทำครั้งเดียว)
+1. ไปที่ **Settings → Pages** ใน Repository บน GitHub
+2. ตรงหัวข้อ **Build and deployment → Source** เลือก **GitHub Actions**
+3. เมื่อ `push` โค้ดขึ้นสาขา `main` (หรือ `master`) หน้าเว็บจะบิลด์และอัปเดตอัตโนมัติทุกครั้ง
 
 ### การตั้งค่า GitHub Secrets สำหรับ Auto Deploy (ทางเลือก)
 ไปที่ **Settings → Secrets and variables → Actions** บน GitHub แล้วเพิ่มค่าที่ต้องการ (หากยังไม่ตั้งค่า Workflow จะข้ามขั้นตอน Deploy ให้โดยไม่ล้มเหลว):
@@ -231,6 +237,7 @@ npm run dev
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml              # GitHub Actions CI (lint / test / build / artifact)
+│       ├── pages.yml           # GitHub Pages Auto Deploy
 │       └── cd.yml              # GitHub Actions CD (verify / Vercel / Render)
 ├── index.html                  # หน้า HTML หลักและฟอนต์ (Plus Jakarta Sans / Noto Sans Thai)
 ├── package.json                # สคริปต์และ dependencies

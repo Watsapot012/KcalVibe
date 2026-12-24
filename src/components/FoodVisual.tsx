@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Coffee, Salad, Soup, Utensils } from 'lucide-react';
 import { FoodItem } from '../types/kcalvibe';
+import { resolveAssetUrl } from '../utils/image';
 
 interface FoodVisualProps {
   food: FoodItem;
@@ -29,7 +30,7 @@ export function FoodVisual({ food, className = 'w-full h-44' }: FoodVisualProps)
     return (
       <div className={`relative overflow-hidden bg-slate-100 ${className}`}>
         <img
-          src={food.imageUrl}
+          src={resolveAssetUrl(food.imageUrl)}
           alt={food.nameTh}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}

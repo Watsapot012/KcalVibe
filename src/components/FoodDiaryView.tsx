@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 import { getLocalDateStr } from '../data/seedData';
 import { FoodDiaryEntry, MealType } from '../types/kcalvibe';
 import { MEAL_TYPE_LABELS } from '../utils/nutrition';
+import { resolveAssetUrl } from '../utils/image';
 import { FoodMenuModal } from './FoodMenuModal';
 import { FoodPhotoScanner } from './FoodPhotoScanner';
 import { NutritionDetailsCard } from './NutritionDetailsCard';
@@ -631,7 +632,7 @@ export function FoodDiaryView() {
               {(detailEntry.photoUrl || refFood?.imageUrl) && (
                 <div className="rounded-xl overflow-hidden border border-slate-200 h-44 bg-slate-100">
                   <img
-                    src={detailEntry.photoUrl || refFood?.imageUrl}
+                    src={resolveAssetUrl(detailEntry.photoUrl || refFood?.imageUrl)}
                     alt={detailEntry.foodNameTh}
                     className="w-full h-full object-cover"
                   />

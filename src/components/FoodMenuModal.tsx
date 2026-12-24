@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ImagePlus, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { FoodCategory, FoodItem } from '../types/kcalvibe';
-import { compressImageFileToDataUrl } from '../utils/image';
+import { compressImageFileToDataUrl, resolveAssetUrl } from '../utils/image';
 
 const CATEGORIES: FoodCategory[] = [
   'อาหารจานเดียว',
@@ -145,7 +145,7 @@ export function FoodMenuModal({ initialFood, onClose, onSaved }: FoodMenuModalPr
         <div className="flex items-center gap-4">
           {imageUrl ? (
             <div className="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 shrink-0">
-              <img src={imageUrl} alt="รูปอาหาร" className="w-full h-full object-cover" />
+              <img src={resolveAssetUrl(imageUrl)} alt="รูปอาหาร" className="w-full h-full object-cover" />
             </div>
           ) : (
             <div className="w-20 h-20 rounded-xl bg-slate-50 border border-dashed border-slate-300 flex items-center justify-center text-slate-400 shrink-0">

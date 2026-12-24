@@ -13,6 +13,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { ActivityLevel, Gender, HealthGoal, UserRole } from '../types/kcalvibe';
 import { ACTIVITY_MULTIPLIERS, GOAL_ADJUSTMENTS } from '../utils/nutrition';
+import { resolveAssetUrl } from '../utils/image';
 
 export function LoginView() {
   const { db, login, registerAccount } = useApp();
@@ -85,7 +86,7 @@ export function LoginView() {
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-6">
           <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
             <img
-              src="/assets/aistudio/image_975fe71d.png"
+              src={resolveAssetUrl('/assets/aistudio/image_975fe71d.png')}
               alt="KcalVibe Logo"
               className="w-10 h-10 rounded-full object-contain shrink-0"
             />
@@ -132,7 +133,7 @@ export function LoginView() {
           <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
             <div className="flex items-center gap-4 mb-5">
               <img
-                src="/assets/aistudio/image_975fe71d.png"
+                src={resolveAssetUrl('/assets/aistudio/image_975fe71d.png')}
                 alt="KcalVibe Logo"
                 className="w-16 h-16 rounded-full object-contain shrink-0"
               />

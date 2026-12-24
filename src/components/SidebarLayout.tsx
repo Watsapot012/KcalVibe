@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ROLE_LABELS } from '../utils/nutrition';
+import { resolveAssetUrl } from '../utils/image';
 
 export interface NavItem {
   id: string;
@@ -123,7 +124,7 @@ export function SidebarLayout({
         <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-2.5 whitespace-nowrap">
             <img
-              src="/assets/aistudio/image_975fe71d.png"
+              src={resolveAssetUrl('/assets/aistudio/image_975fe71d.png')}
               alt="KcalVibe Logo"
               className="w-9 h-9 rounded-full object-contain shrink-0"
             />
